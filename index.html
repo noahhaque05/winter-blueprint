@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Winter Hibernation Blueprint — 3hred.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #1a1a1a;
+    --darker: #111111;
+    --cream: #f5f0e8;
+    --amber: #e8a435;
+    --amber-light: #f0bc5e;
+    --green: #7a9e7e;
+    --grey: #2e2e2e;
+    --text-muted: #9a9080;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--darker);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,164,53,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1.5px solid var(--amber);
+    color: var(--amber);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    margin-bottom: 32px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+
+  .hero h1 span { color: var(--amber); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text-muted);
+    max-width: 580px;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+
+  .hero-byline {
+    font-size: 13px;
+    color: var(--green);
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+  }
+
+  /* Hero SVG illustration */
+  .hero-illustration {
+    margin-bottom: 48px;
+    opacity: 0.85;
+  }
+
+  /* Form */
+  .lead-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(232,164,53,0.2);
+    padding: 40px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .lead-form input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(245,240,232,0.15);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .lead-form input::placeholder { color: var(--text-muted); }
+  .lead-form input:focus { border-color: var(--amber); }
+
+  .cta-btn {
+    width: 100%;
+    background: var(--amber);
+    color: var(--darker);
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .cta-btn:hover { background: var(--amber-light); transform: translateY(-1px); }
+  .cta-btn:active { transform: translateY(0); }
+
+  .trust-line {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .success-msg h3 {
+    color: var(--amber);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  /* ── DIVIDER ── */
+  .sketch-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 90px 20px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  /* ── WHAT IS SECTION ── */
+  .what-section { background: var(--grey); }
+
+  .pillar-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .pillar {
+    text-align: center;
+    padding: 32px 20px;
+    border: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .pillar svg { margin-bottom: 20px; }
+
+  .pillar h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--amber);
+  }
+
+  .pillar p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(245,240,232,0.08);
+    padding: 32px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .card:hover {
+    border-color: rgba(232,164,53,0.3);
+    transform: translateY(-3px);
+  }
+
+  .card-icon {
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--cream);
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .card-num {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: rgba(232,164,53,0.12);
+    font-weight: 900;
+  }
+
+  /* Section alternating bg */
+  .bg-dark { background: var(--darker); }
+  .bg-mid { background: var(--dark); }
+  .bg-grey { background: var(--grey); }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: var(--amber);
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .quote-section blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    font-style: italic;
+    color: var(--darker);
+    max-width: 800px;
+    margin: 0 auto 24px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  .quote-section cite {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(26,26,26,0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-weight: 300;
+  }
+
+  .checklist li svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--darker);
+    border-top: 1px solid rgba(245,240,232,0.06);
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  footer .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--amber);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--amber); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .fade-up-delay-1 { animation-delay: 0.1s; }
+  .fade-up-delay-2 { animation-delay: 0.2s; }
+  .fade-up-delay-3 { animation-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .lead-form { padding: 28px 20px; }
+    section { padding: 60px 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="badge fade-up">Free Winter Guide 2025</div>
+
+  <!-- Winter landscape sketch illustration -->
+  <div class="hero-illustration fade-up fade-up-delay-1">
+    <svg width="420" height="200" viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mountains -->
+      <path d="M10 190 L80 60 L115 110 L160 30 L210 110 L240 70 L290 110 L330 50 L380 110 L410 190 Z" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+      <!-- Snow caps -->
+      <path d="M160 30 L145 65 L175 65 Z" stroke="#f5f0e8" stroke-width="1.2" fill="none"/>
+      <path d="M330 50 L318 78 L342 78 Z" stroke="#f5f0e8" stroke-width="1.2" fill="none"/>
+      <!-- Ground line -->
+      <path d="M5 190 Q105 183 210 188 Q315 193 415 190" stroke="#f5f0e8" stroke-width="1.2" fill="none"/>
+      <!-- Human silhouette (standing strong) -->
+      <circle cx="210" cy="145" r="10" stroke="#e8a435" stroke-width="1.5" fill="none"/>
+      <line x1="210" y1="155" x2="210" y2="183" stroke="#e8a435" stroke-width="1.5"/>
+      <line x1="210" y1="162" x2="198" y2="172" stroke="#e8a435" stroke-width="1.5"/>
+      <line x1="210" y1="162" x2="222" y2="172" stroke="#e8a435" stroke-width="1.5"/>
+      <line x1="210" y1="183" x2="200" y2="195" stroke="#e8a435" stroke-width="1.5"/>
+      <line x1="210" y1="183" x2="220" y2="195" stroke="#e8a435" stroke-width="1.5"/>
+      <!-- Snowflakes -->
+      <g stroke="#f5f0e8" stroke-width="1" opacity="0.6">
+        <line x1="50" y1="40" x2="50" y2="56"/><line x1="42" y1="48" x2="58" y2="48"/><line x1="44" y1="42" x2="56" y2="54"/><line x1="56" y1="42" x2="44" y2="54"/>
+      </g>
+      <g stroke="#f5f0e8" stroke-width="1" opacity="0.5">
+        <line x1="370" y1="30" x2="370" y2="42"/><line x1="364" y1="36" x2="376" y2="36"/><line x1="365" y1="31" x2="375" y2="41"/><line x1="375" y1="31" x2="365" y2="41"/>
+      </g>
+      <g stroke="#f5f0e8" stroke-width="1" opacity="0.4">
+        <line x1="130" y1="80" x2="130" y2="90"/><line x1="125" y1="85" x2="135" y2="85"/><line x1="126" y1="81" x2="134" y2="89"/><line x1="134" y1="81" x2="126" y2="89"/>
+      </g>
+      <g stroke="#e8a435" stroke-width="1" opacity="0.4">
+        <line x1="300" y1="80" x2="300" y2="90"/><line x1="295" y1="85" x2="305" y2="85"/><line x1="296" y1="81" x2="304" y2="89"/><line x1="304" y1="81" x2="296" y2="89"/>
+      </g>
+      <!-- Moon -->
+      <path d="M390 20 Q405 28 390 40 Q380 32 390 20Z" stroke="#f5f0e8" stroke-width="1.2" fill="none"/>
+    </svg>
+  </div>
+
+  <h1 class="fade-up fade-up-delay-1">The <span>Winter</span><br>Hibernation Blueprint</h1>
+  <p class="hero-sub fade-up fade-up-delay-2">Build in the cold. Emerge in the summer.<br>The exact system I use every winter to make sure summer hits different.</p>
+  <p class="hero-byline fade-up fade-up-delay-2">By Noah H. — Certified PT &amp; Founder of 3hred.com</p>
+
+  <div class="lead-form fade-up fade-up-delay-3" id="heroForm">
+    <div id="heroFormFields">
+      <input type="text" id="h-name" placeholder="First Name" required>
+      <input type="email" id="h-email" placeholder="Email Address" required>
+      <input type="tel" id="h-phone" placeholder="Phone Number" required>
+      <button class="cta-btn" onclick="handleSubmit('hero')">Get My Free Blueprint →</button>
+      <p class="trust-line">Free. No spam. Instant download.</p>
+    </div>
+    <div class="success-msg" id="heroSuccess">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin:0 auto 16px"><circle cx="24" cy="24" r="22" stroke="#e8a435" stroke-width="1.5"/><path d="M14 24 L21 31 L34 17" stroke="#e8a435" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Blueprint Downloading!</h3>
+      <p style="color:var(--text-muted);font-size:14px;">Check your downloads. Your winter transformation starts now.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Wavy divider -->
+<div class="sketch-divider">
+  <svg viewBox="0 0 1200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="40">
+    <path d="M0 30 Q150 10 300 30 Q450 50 600 30 Q750 10 900 30 Q1050 50 1200 30 L1200 60 L0 60 Z" fill="#2e2e2e"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════════
+     WHAT IS WINTER HIBERNATION
+══════════════════════════════════════════ -->
+<section class="what-section bg-grey">
+  <div class="container">
+    <span class="section-label">The Philosophy</span>
+    <h2 class="section-title">What Is Winter Hibernation?</h2>
+    <p class="section-intro">Most people coast through winter. They skip sessions, eat whatever, and wonder why summer never looks the way they imagined. Winter hibernation is the opposite — it's going deeper, quieter, and more intentional. This is where the real work happens.</p>
+
+    <p style="color:var(--text-muted);font-size:1rem;max-width:700px;line-height:1.9;font-weight:300;">
+      Winter is not the off-season. It is the <em style="color:var(--cream);font-style:italic;">foundation season</em>. The gap between who you are now and who you want to be in summer is built right here — in the cold months, in the quiet discipline, in the unglamorous daily choices. Everyone else slows down. That's your competitive advantage.
+    </p>
+
+    <div class="pillar-row">
+      <!-- Train Smart -->
+      <div class="pillar">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="24" width="8" height="8" rx="1" stroke="#e8a435" stroke-width="1.5"/>
+          <rect x="42" y="24" width="8" height="8" rx="1" stroke="#e8a435" stroke-width="1.5"/>
+          <rect x="14" y="20" width="6" height="16" rx="1" stroke="#e8a435" stroke-width="1.5"/>
+          <rect x="36" y="20" width="6" height="16" rx="1" stroke="#e8a435" stroke-width="1.5"/>
+          <line x1="20" y1="28" x2="36" y2="28" stroke="#e8a435" stroke-width="2"/>
+        </svg>
+        <h4>Train Smart</h4>
+        <p>Progressive overload. Consistency. Build the base others can't see yet.</p>
+      </div>
+      <!-- Sleep Deep -->
+      <div class="pillar">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 12 Q42 18 42 30 Q42 42 28 44 Q14 42 14 30 Q14 18 24 13 Q28 24 36 26 Q38 20 30 12Z" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <path d="M38 10 L40 14 L44 12 L42 16 L46 18 L42 18 L40 22 L38 18 L34 18 L38 16 Z" stroke="#f5f0e8" stroke-width="1" fill="none" opacity="0.5"/>
+        </svg>
+        <h4>Sleep Deep</h4>
+        <p>8-9 hours. Cold room. Phone away. This is when you actually grow.</p>
+      </div>
+      <!-- Recover Hard -->
+      <div class="pillar">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 10 L28 20" stroke="#f5f0e8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M28 36 L28 46" stroke="#f5f0e8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 28 L20 28" stroke="#f5f0e8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36 28 L46 28" stroke="#f5f0e8" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="28" cy="28" r="10" stroke="#e8a435" stroke-width="1.5" fill="none"/>
+          <circle cx="28" cy="28" r="4" stroke="#e8a435" stroke-width="1.2" fill="none"/>
+        </svg>
+        <h4>Recover Hard</h4>
+        <p>Ice, heat, breath. Recovery is training by another name.</p>
+      </div>
+      <!-- Eat Right -->
+      <div class="pillar">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 12 C18 20 14 24 14 32 C14 38 20 42 28 42 C36 42 42 38 42 32 C42 24 38 20 38 12" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <line x1="28" y1="12" x2="28" y2="42" stroke="#7a9e7e" stroke-width="1.2" stroke-dasharray="3 3"/>
+        </svg>
+        <h4>Eat Right</h4>
+        <p>High protein. Anti-inflammatory. Fuel the work, not the comfort.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="sketch-divider">
+  <svg viewBox="0 0 1200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="40">
+    <path d="M0 20 Q200 50 400 20 Q600 0 800 25 Q1000 50 1200 20 L1200 60 L0 60 Z" fill="#1a1a1a"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════════
+     RECOVERY STACK
+══════════════════════════════════════════ -->
+<section class="bg-mid">
+  <div class="container">
+    <span class="section-label">The Recovery Stack</span>
+    <h2 class="section-title">Trending Supplements<br>That Actually Work</h2>
+    <p class="section-intro">No fluff. No paid partnerships. These are the six supplements backed by science and trending for a reason.</p>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <span class="card-num">01</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="16" y="6" width="12" height="32" rx="6" stroke="#e8a435" stroke-width="1.5"/><line x1="16" y1="22" x2="28" y2="22" stroke="#e8a435" stroke-width="1.2"/><line x1="10" y1="18" x2="16" y2="22" stroke="#f5f0e8" stroke-width="1.2"/><line x1="10" y1="26" x2="16" y2="22" stroke="#f5f0e8" stroke-width="1.2"/><line x1="34" y1="18" x2="28" y2="22" stroke="#f5f0e8" stroke-width="1.2"/><line x1="34" y1="26" x2="28" y2="22" stroke="#f5f0e8" stroke-width="1.2"/></svg>
+        </div>
+        <h3>Creatine Monohydrate</h3>
+        <p>Build your strength base. The most researched supplement on earth — and it's trending again for good reason. 5g daily. No loading needed.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">02</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M22 6 Q32 12 32 22 Q32 32 22 36 Q12 32 12 22 Q12 12 22 6Z" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><circle cx="22" cy="22" r="5" stroke="#7a9e7e" stroke-width="1.2" fill="none"/></svg>
+        </div>
+        <h3>Magnesium Glycinate</h3>
+        <p>Deep sleep. Muscle repair. Stress regulation. The winter essential that most people are deficient in. Take 300–400mg before bed.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">03</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="12" stroke="#e8a435" stroke-width="1.5" fill="none"/><line x1="22" y1="6" x2="22" y2="10" stroke="#e8a435" stroke-width="1.5"/><line x1="22" y1="34" x2="22" y2="38" stroke="#e8a435" stroke-width="1.5"/><line x1="6" y1="22" x2="10" y2="22" stroke="#e8a435" stroke-width="1.5"/><line x1="34" y1="22" x2="38" y2="22" stroke="#e8a435" stroke-width="1.5"/><line x1="11" y1="11" x2="14" y2="14" stroke="#e8a435" stroke-width="1.2"/><line x1="30" y1="30" x2="33" y2="33" stroke="#e8a435" stroke-width="1.2"/></svg>
+        </div>
+        <h3>Vitamin D3 + K2</h3>
+        <p>Non-negotiable in UK winters. Your sunshine in a capsule. D3 supports immune function, mood and testosterone. K2 ensures it goes to the right places.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">04</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M10 22 Q14 14 22 14 Q30 14 34 22 Q30 30 22 30 Q14 30 10 22Z" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><path d="M14 18 Q18 24 26 20" stroke="#7a9e7e" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Omega-3 Fish Oil</h3>
+        <p>Fight inflammation. Keep joints healthy through heavy winter training. Supports brain health and recovery. 2–3g EPA/DHA daily.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">05</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M22 8 C14 8 8 14 8 22 C8 30 14 36 22 36" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 36 C30 36 36 30 36 22 C36 14 30 8 22 8" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M22 14 L22 30 M16 22 L28 22" stroke="#f5f0e8" stroke-width="1" stroke-linecap="round" opacity="0.5"/></svg>
+        </div>
+        <h3>Ashwagandha</h3>
+        <p>Manage cortisol. Reduce stress. Stay consistent when motivation dips. The adaptogen that's been trending all year — and it delivers.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">06</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M14 36 C10 28 12 16 22 12 C32 8 36 20 32 30" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 20 C18 24 20 32 26 32 C32 32 34 24 28 22" stroke="#7a9e7e" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Rhodiola Rosea</h3>
+        <p>The trending adaptogen of 2025. Energy and mental clarity without the crash. Perfect pairing with ashwagandha for stress resilience.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RECOVERY ACTIVITIES
+══════════════════════════════════════════ -->
+<section class="bg-grey">
+  <div class="container">
+    <span class="section-label">Recovery Protocols</span>
+    <h2 class="section-title">The Activities That<br>Separate Serious Athletes</h2>
+    <p class="section-intro">These aren't optional extras. They're the difference between someone who trains and someone who transforms.</p>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <span class="card-num">01</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- Ice bath tub sketch -->
+            <path d="M6 28 L6 36 Q6 38 8 38 L36 38 Q38 38 38 36 L38 28 Z" stroke="#f5f0e8" stroke-width="1.5" fill="none"/>
+            <path d="M6 28 L38 28" stroke="#f5f0e8" stroke-width="1.5"/>
+            <!-- Water lines -->
+            <path d="M10 32 Q16 30 22 32 Q28 34 34 32" stroke="#7a9e7e" stroke-width="1.2" fill="none"/>
+            <!-- Person in bath -->
+            <circle cx="22" cy="24" r="5" stroke="#e8a435" stroke-width="1.5" fill="none"/>
+            <!-- Ice crystals above -->
+            <path d="M12 18 L12 10 M9 14 L15 14 M10 11 L14 17 M14 11 L10 17" stroke="#f5f0e8" stroke-width="1" opacity="0.7"/>
+            <path d="M32 16 L32 10 M30 13 L34 13 M30 11 L34 15 M34 11 L30 15" stroke="#f5f0e8" stroke-width="1" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3>Cold Shower / Ice Bath</h3>
+        <p>Contrast therapy is trending for a reason. 2–3 mins cold = reduced inflammation, faster recovery, and a mental edge most people won't attempt.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">02</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <path d="M8 36 L8 20 Q8 18 10 18 L34 18 Q36 18 36 20 L36 36 Z" stroke="#e8a435" stroke-width="1.5" fill="none"/>
+            <path d="M6 36 L38 36" stroke="#e8a435" stroke-width="1.5"/>
+            <!-- Steam lines -->
+            <path d="M16 14 Q14 10 16 6" stroke="#f5f0e8" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path d="M22 12 Q20 8 22 4" stroke="#f5f0e8" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M28 14 Q26 10 28 6" stroke="#f5f0e8" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <!-- Wood planks -->
+            <line x1="8" y1="24" x2="36" y2="24" stroke="#e8a435" stroke-width="0.8" opacity="0.4"/>
+            <line x1="8" y1="30" x2="36" y2="30" stroke="#e8a435" stroke-width="0.8" opacity="0.4"/>
+          </svg>
+        </div>
+        <h3>Sauna / Steam Room</h3>
+        <p>Heat therapy boosts growth hormone and cardiovascular health. The winter recovery cheat code. Aim for 3–4 sessions per week, 15–20 mins.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">03</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- Running figure -->
+            <circle cx="28" cy="12" r="4" stroke="#7a9e7e" stroke-width="1.5" fill="none"/>
+            <path d="M28 16 L24 26 L18 32" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 22 L30 28 L36 26" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 32 L20 38" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M24 26 L28 34" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Heart rate line -->
+            <path d="M6 36 L10 36 L12 30 L14 40 L16 28 L18 36 L38 36" stroke="#e8a435" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Zone 2 Cardio</h3>
+        <p>Low intensity, high reward. Build your aerobic base, improve fat oxidation and speed recovery between sessions. 30–45 mins, conversational pace.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">04</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- Red light panel sketch -->
+            <rect x="10" y="8" width="24" height="28" rx="2" stroke="#e8a435" stroke-width="1.5" fill="none"/>
+            <!-- Light dots -->
+            <circle cx="17" cy="16" r="2" stroke="#e8a435" stroke-width="1.2" fill="none"/>
+            <circle cx="27" cy="16" r="2" stroke="#e8a435" stroke-width="1.2" fill="none"/>
+            <circle cx="17" cy="24" r="2" stroke="#e8a435" stroke-width="1.2" fill="none"/>
+            <circle cx="27" cy="24" r="2" stroke="#e8a435" stroke-width="1.2" fill="none"/>
+            <circle cx="22" cy="32" r="2" stroke="#e8a435" stroke-width="1.2" fill="none"/>
+            <!-- Rays -->
+            <path d="M34 10 L38 8 M34 22 L40 22 M34 34 L38 36" stroke="#e8a435" stroke-width="1" opacity="0.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Red Light Therapy</h3>
+        <p>The 2025 recovery trend blowing up. Reduces inflammation, improves sleep quality, boosts cellular energy. 10–15 mins daily exposure.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">05</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- Person stretching -->
+            <circle cx="22" cy="10" r="4" stroke="#7a9e7e" stroke-width="1.5" fill="none"/>
+            <path d="M22 14 L22 26" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M22 18 L14 24 M22 18 L30 24" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M22 26 L16 36 M22 26 L28 36" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Arc showing mobility -->
+            <path d="M12 20 Q22 14 32 20" stroke="#f5f0e8" stroke-width="1" fill="none" stroke-dasharray="3 2" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3>Mobility & Stretching</h3>
+        <p>20 mins daily. The unsexy thing that makes everything else work. Protects joints, improves performance and reduces injury risk in heavy winters.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-num">06</span>
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <!-- Moon -->
+            <path d="M26 10 Q38 18 36 30 Q32 42 20 40 Q8 36 10 24 Q12 14 22 11 Q24 20 32 22 Q34 16 26 10Z" stroke="#f5f0e8" stroke-width="1.5" fill="none"/>
+            <!-- Stars -->
+            <path d="M8 12 L9 9 L10 12 L13 11 L10 13 L11 16 L9 14 L7 16 L8 13 L5 11 Z" stroke="#e8a435" stroke-width="0.8" fill="none" opacity="0.6"/>
+            <path d="M34 6 L35 4 L36 6 L38 5.5 L36 7 L37 9 L35 7.5 L33 9 L34 7 L32 5.5 Z" stroke="#f5f0e8" stroke-width="0.8" fill="none" opacity="0.4"/>
+          </svg>
+        </div>
+        <h3>Sleep Protocol</h3>
+        <p>8–9 hours. Cold room (17–19°C). Phone off at 10pm. Consistent wake time. This is where you actually grow. Everything else supports this.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FITNESS
+══════════════════════════════════════════ -->
+<section class="bg-dark">
+  <div class="container">
+    <span class="section-label">Fitness</span>
+    <h2 class="section-title">Winter Is Where<br>Strength Is Built</h2>
+    <p class="section-intro">Forget the aesthetic goals for now. Winter is about building the engine. The physique follows the foundation.</p>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M8 22 L18 10 L28 18 L36 8" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8 L36 8 L36 12" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M6 36 L38 36" stroke="#f5f0e8" stroke-width="1" opacity="0.3"/></svg>
+        </div>
+        <h3>Progressive Overload</h3>
+        <p>Add weight, reps, or sets every week. This is the only law that matters in winter. Track everything. What gets measured gets built.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="12" stroke="#e8a435" stroke-width="1.5" fill="none"/><path d="M22 10 L22 14 M22 30 L22 34 M10 22 L14 22 M30 22 L34 22" stroke="#e8a435" stroke-width="1.2" stroke-linecap="round"/><path d="M16 16 L18 18 M26 26 L28 28 M28 16 L26 18 M16 26 L18 28" stroke="#e8a435" stroke-width="1" stroke-linecap="round" opacity="0.6"/></svg>
+        </div>
+        <h3>Hybrid Training</h3>
+        <p>The trending approach: combine weights + cardio for well-rounded performance. Build strength AND endurance. The athlete of 2025 does both.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M10 34 L10 18 L18 10 L26 18 L26 26 L34 18 L34 34" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="6" y1="34" x2="38" y2="34" stroke="#7a9e7e" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Winter Training Philosophy</h3>
+        <p>Build strength now, chase aesthetics in spring. The cuts come later. Use winter to pack on quality muscle and bulletproof your foundation.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M10 30 L18 20 L26 26 L34 14" stroke="#f5f0e8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 36 L18 36 L18 30 L26 36 L26 24 L34 36 L34 12" stroke="#e8a435" stroke-width="0.8" fill="none" stroke-dasharray="3 2" opacity="0.5"/></svg>
+        </div>
+        <h3>Deload Weeks</h3>
+        <p>Every 4–6 weeks, reduce volume by 40%. Counterintuitive but essential. Your body adapts during rest, not during the session.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="8" y="14" width="28" height="20" rx="2" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><line x1="22" y1="14" x2="22" y2="34" stroke="#7a9e7e" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/><text x="12" y="28" font-size="8" fill="#7a9e7e" font-family="Inter" opacity="0.8">🏠</text><text x="26" y="28" font-size="8" fill="#7a9e7e" font-family="Inter" opacity="0.8">🏋️</text></svg>
+        </div>
+        <h3>Home vs Gym</h3>
+        <p>Both work. What matters is consistency, not location. Commit to a schedule and stick to it regardless of motivation. Discipline wins in winter.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NUTRITION
+══════════════════════════════════════════ -->
+<section class="bg-grey">
+  <div class="container">
+    <span class="section-label">Nutrition</span>
+    <h2 class="section-title">Feed the Hibernation</h2>
+    <p class="section-intro">You cannot out-train a bad diet. In winter, what you eat is the architecture your summer body is built on.</p>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M14 10 L14 30 Q14 36 22 36 Q30 36 30 30 L30 10" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="10" y1="16" x2="34" y2="16" stroke="#e8a435" stroke-width="1.2"/></svg>
+        </div>
+        <h3>High Protein Intake</h3>
+        <p>1g per lb of bodyweight minimum. Repair, rebuild, grow. Chicken, beef, eggs, fish, Greek yogurt. Protein is the non-negotiable foundation.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M22 8 C14 8 8 16 10 24 C12 32 18 36 22 38 C26 36 32 32 34 24 C36 16 30 8 22 8Z" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><path d="M16 20 Q20 26 28 22" stroke="#7a9e7e" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Anti-Inflammatory Foods</h3>
+        <p>Turmeric, ginger, berries, leafy greens, fatty fish. Trending and powerful. Fight internal inflammation to recover faster and perform better.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="14" stroke="#e8a435" stroke-width="1.5" fill="none"/><path d="M22 8 L22 22 L30 22" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Winter Meal Timing</h3>
+        <p>Eat around your training. Pre: carbs + protein 60–90 mins before. Post: protein + carbs within 45 mins. Timing amplifies everything else.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M18 10 Q12 14 12 22 Q12 32 22 36 Q32 32 32 22 Q32 12 24 10" stroke="#7a9e7e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M18 10 L24 10" stroke="#7a9e7e" stroke-width="1.5" stroke-linecap="round"/><path d="M16 20 Q22 24 28 20" stroke="#7a9e7e" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/></svg>
+        </div>
+        <h3>Hydration</h3>
+        <p>People forget this in winter. 2–3L daily minimum. Cold air and heated rooms dehydrate you fast. Performance drops 10% when dehydrated.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="12" stroke="#e8a435" stroke-width="1.5" fill="none"/><path d="M16 22 C16 18 20 16 22 20 C24 16 28 18 28 22 C28 26 22 30 22 30 C22 30 16 26 16 22Z" stroke="#e8a435" stroke-width="1.2" fill="none"/></svg>
+        </div>
+        <h3>Gut Health</h3>
+        <p>Trending in 2025: fermented foods, fibre, probiotics. Your gut is your immune system. Kefir, kimchi, sauerkraut — start adding one to daily meals.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M10 28 L10 36 L34 36 L34 28 Q34 22 22 22 Q10 22 10 28Z" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><path d="M16 22 L16 16 Q16 10 22 10 Q28 10 28 16 L28 22" stroke="#7a9e7e" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <h3>Lean Gaining vs Bulking</h3>
+        <p>Winter is for lean gaining — not dirty bulking. Slight calorie surplus (200–300 cals), high protein, track your intake. Quality over quantity.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     WELLNESS
+══════════════════════════════════════════ -->
+<section class="bg-dark">
+  <div class="container">
+    <span class="section-label">Wellness</span>
+    <h2 class="section-title">The Winter Mind</h2>
+    <p class="section-intro">The body follows the mind. If you don't invest in your mental health in winter, the physical work suffers. These are non-negotiables.</p>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M22 8 C14 8 10 14 10 20 C10 28 16 32 16 38 L28 38 C28 32 34 28 34 20 C34 14 30 8 22 8Z" stroke="#e8a435" stroke-width="1.5" fill="none"/><line x1="17" y1="34" x2="27" y2="34" stroke="#e8a435" stroke-width="1.2"/><line x1="16" y1="30" x2="28" y2="30" stroke="#e8a435" stroke-width="1" opacity="0.5"/></svg>
+        </div>
+        <h3>Mental Resilience</h3>
+        <p>Winter brings motivation dips. Build discipline, not motivation. Motivation is a feeling. Discipline is a system. Build the system in winter.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="10" y="8" width="24" height="30" rx="2" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><line x1="16" y1="16" x2="28" y2="16" stroke="#7a9e7e" stroke-width="1.2"/><line x1="16" y1="22" x2="28" y2="22" stroke="#7a9e7e" stroke-width="1.2"/><line x1="16" y1="28" x2="22" y2="28" stroke="#7a9e7e" stroke-width="1.2"/><path d="M28 6 L28 10" stroke="#7a9e7e" stroke-width="1.5" stroke-linecap="round"/><path d="M16 6 L16 10" stroke="#7a9e7e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Journalling</h3>
+        <p>5 mins daily. Track your training, food, sleep, and mood. Data beats guessing. Patterns reveal what works. The pen is your coach in winter.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="12" stroke="#e8a435" stroke-width="1.5" fill="none"/><path d="M22 16 L22 22" stroke="#e8a435" stroke-width="2" stroke-linecap="round"/><path d="M14 22 Q14 14 22 12" stroke="#f5f0e8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-dasharray="3 2"/><path d="M22 22 Q28 20 30 14" stroke="#f5f0e8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-dasharray="3 2"/></svg>
+        </div>
+        <h3>Breathwork (Wim Hof)</h3>
+        <p>Trending massively. Cold + breath = nervous system control. Reduces stress, increases oxygen efficiency, and pairs perfectly with cold exposure.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="12" r="8" stroke="#e8a435" stroke-width="1.5" fill="none"/><path d="M14 24 C10 24 8 26 8 28 L8 36 L36 36 L36 28 C36 26 34 24 30 24" stroke="#e8a435" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="22" y1="20" x2="22" y2="24" stroke="#e8a435" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Morning Routine</h3>
+        <p>Wake, hydrate, move. Set the tone before the world wakes up. The first 60 minutes of your day determine the quality of the other 23 hours.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="14" stroke="#7a9e7e" stroke-width="1.5" fill="none"/><path d="M22 8 L22 22 L30 28" stroke="#7a9e7e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 12 L8 8 M34 12 L36 8 M10 32 L8 36 M34 32 L36 36" stroke="#f5f0e8" stroke-width="1" stroke-linecap="round" opacity="0.4"/></svg>
+        </div>
+        <h3>SAD & Motivation</h3>
+        <p>Seasonal dips are real. Light therapy, D3 supplementation, training with others, and structure all fight back. You're not lazy — you're human.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     QUOTE
+══════════════════════════════════════════ -->
+<section class="quote-section">
+  <svg width="80" height="40" viewBox="0 0 80 40" fill="none" style="margin-bottom:24px;opacity:0.3"><path d="M5 35 L5 20 Q5 5 20 5 Q28 5 28 15 Q28 25 20 25 L15 25 Q15 35 25 35 Z" fill="#1a1a1a"/><path d="M42 35 L42 20 Q42 5 57 5 Q65 5 65 15 Q65 25 57 25 L52 25 Q52 35 62 35 Z" fill="#1a1a1a"/></svg>
+  <blockquote>"Everyone else slows down in winter.<br>That's your competitive advantage.<br>Hibernate hard. Emerge hungry."</blockquote>
+  <cite>— Noah H., Certified PT &amp; Founder of 3hred.com</cite>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CHECKLIST / WHAT'S INSIDE
+══════════════════════════════════════════ -->
+<section class="bg-grey">
+  <div class="container">
+    <span class="section-label">The Blueprint</span>
+    <h2 class="section-title">What's Inside</h2>
+    <p class="section-intro">Everything you need to execute the perfect winter hibernation season — in one clean, downloadable PDF.</p>
+
+    <ul class="checklist">
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        The full trending supplement stack with dosing guide
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        7-day winter recovery protocol (day by day)
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Cold + sauna contrast therapy schedule
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sleep optimisation checklist
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Weekly fitness programming outline
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Nutrition meal timing guide + anti-inflammatory food list
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Wellness morning routine template
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Weekly scorecard to track your progress
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        The exact routine Noah uses every winter
+      </li>
+      <li>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#e8a435" stroke-width="1.2"/><path d="M6 11 L9 14 L16 8" stroke="#e8a435" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Your summer reveal timeline — starting NOW
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECOND CTA
+══════════════════════════════════════════ -->
+<section class="bg-darker" style="background:var(--darker);padding:90px 20px;text-align:center;">
+  <div class="container" style="max-width:580px;">
+    <span class="section-label" style="display:block;text-align:center;margin-bottom:16px;">Start Today</span>
+    <h2 class="section-title" style="text-align:center;margin-bottom:16px;">Start Your Winter<br>Hibernation Today</h2>
+    <p style="color:var(--text-muted);margin-bottom:40px;font-weight:300;">Your summer body is built right now. Not in April. Not when you feel motivated. Right now, in the cold, in the quiet — this is where it happens.</p>
+
+    <div class="lead-form" id="bottomForm" style="max-width:100%;">
+      <div id="bottomFormFields">
+        <input type="text" id="b-name" placeholder="First Name" required>
+        <input type="email" id="b-email" placeholder="Email Address" required>
+        <input type="tel" id="b-phone" placeholder="Phone Number" required>
+        <button class="cta-btn" onclick="handleSubmit('bottom')">Get My Free Blueprint →</button>
+        <p class="trust-line">Free. No spam. Instant download.</p>
+      </div>
+      <div class="success-msg" id="bottomSuccess">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin:0 auto 16px"><circle cx="24" cy="24" r="22" stroke="#e8a435" stroke-width="1.5"/><path d="M14 24 L21 31 L34 17" stroke="#e8a435" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Blueprint Downloading!</h3>
+        <p style="color:var(--text-muted);font-size:14px;">Check your downloads. Your winter transformation starts now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="logo-text">3hred</div>
+  <p style="margin-bottom:8px;">Built by Noah H. — Certified PT &amp; Founder of <a href="https://3hred.com" target="_blank">3hred.com</a></p>
+  <p style="font-size:12px;margin-top:12px;opacity:0.5;">© 2025 3hred.com · All rights reserved</p>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JS — Form + PDF Generation
+══════════════════════════════════════════ -->
+<script>
+function handleSubmit(formId) {
+  const prefix = formId === 'hero' ? 'h' : 'b';
+  const name = document.getElementById(prefix + '-name').value.trim();
+  const email = document.getElementById(prefix + '-email').value.trim();
+  const phone = document.getElementById(prefix + '-phone').value.trim();
+
+  if (!name || !email || !phone) {
+    alert('Please fill in all fields to get your blueprint.');
+    return;
+  }
+  if (!email.includes('@')) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  generatePDF(name);
+
+  // Show success state
+  document.getElementById(formId === 'hero' ? 'heroFormFields' : 'bottomFormFields').style.display = 'none';
+  document.getElementById(formId === 'hero' ? 'heroSuccess' : 'bottomSuccess').style.display = 'block';
+}
+
+function generatePDF(name) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, H = 297;
+  const margin = 20;
+  let y = 0;
+
+  function addPage() {
+    doc.addPage();
+    y = 20;
+  }
+
+  function checkY(needed) {
+    if (y + needed > H - 15) addPage();
+  }
+
+  // ── Cover Page ──
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  // Amber accent bar
+  doc.setFillColor(232, 164, 53);
+  doc.rect(0, 0, W, 4, 'F');
+
+  // Badge
+  doc.setFontSize(9);
+  doc.setTextColor(232, 164, 53);
+  doc.setFont('helvetica', 'bold');
+  doc.text('FREE WINTER GUIDE 2025', W / 2, 30, { align: 'center', charSpace: 2 });
+
+  // Title
+  doc.setFontSize(32);
+  doc.setTextColor(245, 240, 232);
+  doc.setFont('helvetica', 'bold');
+  doc.text('THE WINTER', W / 2, 70, { align: 'center' });
+  doc.setTextColor(232, 164, 53);
+  doc.text('HIBERNATION', W / 2, 90, { align: 'center' });
+  doc.setTextColor(245, 240, 232);
+  doc.text('BLUEPRINT', W / 2, 110, { align: 'center' });
+
+  // Tagline
+  doc.setFontSize(13);
+  doc.setFont('helvetica', 'normalitalic');
+  doc.setTextColor(154, 144, 128);
+  doc.text('Build in the cold. Emerge in the summer.', W / 2, 128, { align: 'center' });
+
+  // Divider line
+  doc.setDrawColor(232, 164, 53);
+  doc.setLineWidth(0.5);
+  doc.line(margin + 20, 140, W - margin - 20, 140);
+
+  // Personalised greeting
+  doc.setFontSize(12);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(245, 240, 232);
+  doc.text('Prepared for: ' + name, W / 2, 155, { align: 'center' });
+
+  // By line
+  doc.setFontSize(10);
+  doc.setTextColor(122, 158, 126);
+  doc.text('By Noah H. — Certified PT & Founder of 3hred.com', W / 2, 168, { align: 'center' });
+
+  // Bottom amber bar
+  doc.setFillColor(232, 164, 53);
+  doc.rect(0, H - 4, W, 4, 'F');
+
+  // ── Page 2: Recovery Stack ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  function sectionHeader(title, subtitle) {
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(232, 164, 53);
+    doc.text(subtitle.toUpperCase(), margin, y, { charSpace: 2 });
+    y += 7;
+    doc.setFontSize(20);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(245, 240, 232);
+    doc.text(title, margin, y);
+    y += 4;
+    doc.setDrawColor(232, 164, 53);
+    doc.setLineWidth(0.4);
+    doc.line(margin, y, W - margin, y);
+    y += 10;
+  }
+
+  function supplement(num, name, dose, desc) {
+    checkY(28);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(232, 164, 53);
+    doc.text(num, margin, y);
+    doc.setFontSize(13);
+    doc.setTextColor(245, 240, 232);
+    doc.text(name, margin + 8, y);
+    if (dose) {
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(122, 158, 126);
+      doc.text('· ' + dose, margin + 8 + doc.getTextWidth(name) + 4, y);
+    }
+    y += 7;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(154, 144, 128);
+    const lines = doc.splitTextToSize(desc, W - margin * 2 - 8);
+    doc.text(lines, margin + 8, y);
+    y += lines.length * 5 + 8;
+  }
+
+  sectionHeader('The Recovery Stack', 'Supplements');
+  supplement('01', 'Creatine Monohydrate', '5g daily', 'Build your strength base. The most researched supplement on earth — and it\'s trending again for good reason. No loading phase needed. Just consistent daily use.');
+  supplement('02', 'Magnesium Glycinate', '300–400mg before bed', 'Deep sleep. Muscle repair. Stress regulation. The winter essential that most people are deficient in.');
+  supplement('03', 'Vitamin D3 + K2', '2000–4000 IU D3 daily', 'Non-negotiable in UK winters. D3 supports immune function, mood and testosterone. K2 ensures it goes to the right places.');
+  supplement('04', 'Omega-3 Fish Oil', '2–3g EPA/DHA daily', 'Fight inflammation. Keep joints healthy through heavy winter training. Supports brain health and recovery.');
+  supplement('05', 'Ashwagandha', '300–600mg daily', 'Manage cortisol. Reduce stress. Stay consistent when motivation dips. Take in the morning or with food.');
+  supplement('06', 'Rhodiola Rosea', '200–400mg in morning', 'The trending adaptogen of 2025. Energy and mental clarity without the crash. Perfect pairing with ashwagandha.');
+
+  // ── Page 3: Recovery Activities ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  sectionHeader('Recovery Activities', 'Protocols');
+
+  function activity(num, name, detail) {
+    checkY(24);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(232, 164, 53);
+    doc.text(num, margin, y);
+    doc.setFontSize(13);
+    doc.setTextColor(245, 240, 232);
+    doc.text(name, margin + 8, y);
+    y += 7;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(154, 144, 128);
+    const lines = doc.splitTextToSize(detail, W - margin * 2 - 8);
+    doc.text(lines, margin + 8, y);
+    y += lines.length * 5 + 8;
+  }
+
+  activity('01', 'Cold Shower / Ice Bath', '2–3 minutes cold exposure. Reduces inflammation, speeds recovery, and builds mental resilience. Aim for 3–4x per week.');
+  activity('02', 'Sauna / Steam Room', '15–20 minutes at 80–100°C. Boosts growth hormone, cardiovascular health and deep recovery. 3–4x per week. Great after weight sessions.');
+  activity('03', 'Zone 2 Cardio', '30–45 minutes at conversational pace. Builds your aerobic base, improves fat oxidation and speeds recovery between sessions.');
+  activity('04', 'Red Light Therapy', '10–15 minutes of 660nm + 850nm wavelength. Reduces inflammation, improves sleep quality and boosts cellular energy production.');
+  activity('05', 'Mobility & Stretching', '20 minutes daily. Protects joints, improves performance and reduces injury risk. Do this every morning or as a warm-down.');
+  activity('06', 'Sleep Protocol', '8–9 hours. Room at 17–19°C. Phone off at 10pm. Consistent wake time. This is where you grow. Everything else supports this.');
+
+  // ── Page 4: Fitness ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  sectionHeader('Fitness', 'Build the Engine');
+  activity('01', 'Progressive Overload', 'Add weight, reps, or sets every week. Track everything. What gets measured gets built. This is the only law that matters.');
+  activity('02', 'Hybrid Training', 'Combine weights + cardio for well-rounded performance. 4x strength training + 2x cardio per week is a solid winter split.');
+  activity('03', 'Winter Philosophy', 'Build strength now, chase aesthetics in spring. The cuts come later. Use winter to pack on quality muscle and bulletproof your foundation.');
+  activity('04', 'Deload Weeks', 'Every 4–6 weeks, reduce volume by 40%. Your body adapts during rest, not during the session. Counterintuitive but essential.');
+  activity('05', 'Home vs Gym', 'Both work. What matters is consistency, not location. Commit to a schedule and show up regardless of motivation.');
+
+  // ── Page 5: Nutrition ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  sectionHeader('Nutrition', 'Feed the Hibernation');
+  activity('01', 'High Protein Intake', '1g per lb of bodyweight minimum. Chicken, beef, eggs, fish, Greek yogurt. Protein is the foundation — non-negotiable.');
+  activity('02', 'Anti-Inflammatory Foods', 'Turmeric, ginger, berries, leafy greens, fatty fish. Add one of these to every meal. Fight inflammation from within.');
+  activity('03', 'Meal Timing', 'Pre-workout: carbs + protein 60–90 mins before. Post-workout: protein + carbs within 45 mins. Timing amplifies everything else.');
+  activity('04', 'Hydration', '2–3 litres daily. Cold air and heated rooms dehydrate you fast. Performance drops 10% when you\'re dehydrated. Never skip this.');
+  activity('05', 'Gut Health', 'Kefir, kimchi, sauerkraut, fibre, probiotics. Your gut is your immune system. Add one fermented food to your daily diet this winter.');
+  activity('06', 'Lean Gaining', 'Slight surplus of 200–300 calories. High protein. Track your intake. Quality muscle gain — not dirty bulking. Build clean.');
+
+  // ── Page 6: Wellness + 7-Day Plan ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  sectionHeader('Wellness', 'The Winter Mind');
+  activity('01', 'Mental Resilience', 'Build discipline, not motivation. Motivation is a feeling. Discipline is a system. Build the system in winter, harvest it in summer.');
+  activity('02', 'Journalling', '5 minutes daily. Track training, food, sleep and mood. Patterns reveal what works. The pen is your coach in winter.');
+  activity('03', 'Breathwork (Wim Hof)', '30 deep breaths + retention. Reduces stress, boosts oxygen efficiency and pairs perfectly with cold exposure. Try it before ice baths.');
+  activity('04', 'Morning Routine', 'Wake, hydrate, move. The first 60 minutes of your day determine the quality of the other 23. Set the tone before the world wakes.');
+  activity('05', 'SAD & Motivation', 'Seasonal dips are real. Light therapy, D3 supplementation, training with others, and structure all help. Build in accountability.');
+
+  // ── Page 7: 7-Day Protocol ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  sectionHeader('7-Day Winter Protocol', 'The Hibernation Week');
+
+  const days = [
+    ['Monday', 'Strength Training (Push) + 10min cold shower + Mobility 20min + Journalling'],
+    ['Tuesday', 'Zone 2 Cardio 40min + Sauna 20min + Breathwork (Wim Hof) + Sleep 9hrs'],
+    ['Wednesday', 'Strength Training (Pull) + Ice bath 3min + Mobility 20min + High protein meals'],
+    ['Thursday', 'Active rest: Walk 30min + Sauna + Breathwork + Red light therapy'],
+    ['Friday', 'Strength Training (Legs) + Cold shower + Mobility + Track your week in journal'],
+    ['Saturday', 'Zone 2 Cardio 45min OR Hybrid HIIT + Sauna + Gut health meal focus'],
+    ['Sunday', 'Full rest day — Stretch, journal, meal prep, D3 + supps, 9hrs sleep'],
+  ];
+
+  days.forEach(([day, protocol]) => {
+    checkY(18);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(232, 164, 53);
+    doc.text(day, margin, y);
+    y += 6;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(154, 144, 128);
+    const lines = doc.splitTextToSize(protocol, W - margin * 2);
+    doc.text(lines, margin, y);
+    y += lines.length * 5 + 6;
+  });
+
+  // ── Back Cover ──
+  addPage();
+  doc.setFillColor(26, 26, 26);
+  doc.rect(0, 0, W, H, 'F');
+  doc.setFillColor(232, 164, 53);
+  doc.rect(0, 0, W, 4, 'F');
+  doc.setFillColor(232, 164, 53);
+  doc.rect(0, H - 4, W, 4, 'F');
+
+  doc.setFontSize(24);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(245, 240, 232);
+  doc.text('Hibernate Hard.', W / 2, 100, { align: 'center' });
+  doc.setTextColor(232, 164, 53);
+  doc.text('Emerge Hungry.', W / 2, 118, { align: 'center' });
+
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(154, 144, 128);
+  doc.text('Find your coach this summer at', W / 2, 150, { align: 'center' });
+  doc.setFontSize(16);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(232, 164, 53);
+  doc.text('3hred.com', W / 2, 162, { align: 'center' });
+
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(100, 92, 80);
+  doc.text('© 2025 3hred.com · Built by Noah H. · Certified PT', W / 2, H - 15, { align: 'center' });
+
+  doc.save('winter-hibernation-blueprint-3hred.pdf');
+}
+</script>
+
+</body>
+</html>
